@@ -10,7 +10,8 @@ from parser import Parser, imprimir_ast
 def main(argv):
     opcoes = [a for a in argv[1:] if a.startswith('--')]
     arquivos = [a for a in argv[1:] if not a.startswith('--')]
-    if len(arquivos) != 1:
+    desconhecidas = [o for o in opcoes if o not in ('--tokens', '--ast')]
+    if len(arquivos) != 1 or desconhecidas:
         print("uso: main.py arquivo.txt [--tokens] [--ast]", file=sys.stderr)
         return 1
     try:

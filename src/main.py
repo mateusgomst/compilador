@@ -1,5 +1,7 @@
 import sys
 
+import interpretador
+import semantico
 from erros import ErroCompilacao
 from lexer import Lexer
 from parser import Parser, imprimir_ast
@@ -31,7 +33,10 @@ def main(argv):
         if '--ast' in opcoes:
             imprimir_ast(arvore)
             return 0
+        semantico.analisar(arvore)
+        interpretador.executar(arvore)
     except ErroCompilacao as e:
+        sys.stdout.flush()  # mantém a ordem entre a saída e o erro
         print(e, file=sys.stderr)
         return 1
     return 0

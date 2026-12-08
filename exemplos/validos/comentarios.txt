@@ -1,0 +1,7 @@
+// comentário no início
+
+x = 10; // comentário no fim da linha
+// linha inteira comentada: print(999);
+
+y = x * 2;   // y vale 20
+print(y);

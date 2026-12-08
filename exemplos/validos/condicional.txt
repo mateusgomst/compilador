@@ -1,0 +1,9 @@
+// todos os operadores relacionais, if com e sem else
+a = 3;
+b = 5;
+if (a < b) { print(1); }
+if (a > b) { print(2); } else { print(3); }
+if (a <= 3) { print(4); }
+if (b >= 6) { print(5); }
+if (a == 3) { print(6); }
+if (a != b) { print(7); }

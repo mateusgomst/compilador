@@ -1,0 +1,21 @@
+# notas de planejamento (locais, não vão para o repositório nem para a entrega)
+AED.md
+IDEIA.md
+SUGESTAO.md
+PLANO.md
+PROMPT_KIRO.md
+FICHA.md
+OCORRENCIAS.md
+.ai-memory.toml
+CLAUDE.md
+AGENTS.md
+.claude/
+.kiro/
+
+# build
+dist/
+build/
+*.spec
+.venv/
+__pycache__/
+*.pyc

@@ -2,6 +2,7 @@ import sys
 
 from erros import ErroCompilacao
 from lexer import Lexer
+from parser import Parser, imprimir_ast
 
 
 def main(argv):
@@ -25,6 +26,11 @@ def main(argv):
         if '--tokens' in opcoes:
             for t in tokens:
                 print("%d:%d  %s  %r" % (t.linha, t.coluna, t.tipo, t.lexema))
+            return 0
+        arvore = Parser(tokens).analisar()
+        if '--ast' in opcoes:
+            imprimir_ast(arvore)
+            return 0
     except ErroCompilacao as e:
         print(e, file=sys.stderr)
         return 1

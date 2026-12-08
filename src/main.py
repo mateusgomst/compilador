@@ -1,0 +1,35 @@
+import sys
+
+from erros import ErroCompilacao
+from lexer import Lexer
+
+
+def main(argv):
+    opcoes = [a for a in argv[1:] if a.startswith('--')]
+    arquivos = [a for a in argv[1:] if not a.startswith('--')]
+    if len(arquivos) != 1:
+        print("uso: main.py arquivo.txt [--tokens] [--ast]", file=sys.stderr)
+        return 1
+    try:
+        with open(arquivos[0], encoding='utf-8') as f:
+            texto = f.read()
+    except OSError as e:
+        print("Erro: não foi possível abrir '%s': %s" % (
+            arquivos[0], e.strerror), file=sys.stderr)
+        return 1
+    except UnicodeDecodeError:
+        print("Erro: '%s' não está em UTF-8" % arquivos[0], file=sys.stderr)
+        return 1
+    try:
+        tokens = Lexer(texto).tokenizar()
+        if '--tokens' in opcoes:
+            for t in tokens:
+                print("%d:%d  %s  %r" % (t.linha, t.coluna, t.tipo, t.lexema))
+    except ErroCompilacao as e:
+        print(e, file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))
